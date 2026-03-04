@@ -1,0 +1,5 @@
+Receita Líquida := SUMX(fato_vendas, fato_vendas[qtde] * fato_vendas[preco_unitario] - fato_vendas[desconto_valor])
+Custo Total := SUMX(fato_vendas, fato_vendas[qtde] * fato_vendas[custo_unitario])
+Margem Bruta := [Receita Líquida] - [Custo Total]
+% Margem Bruta := DIVIDE([Margem Bruta], [Receita Líquida])
+Ticket Médio := DIVIDE([Receita Líquida], DISTINCTCOUNT(fato_vendas[numero_pedido]))
